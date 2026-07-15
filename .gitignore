@@ -1,0 +1,13 @@
+# Os microdados do Eurobarometer sao distribuidos pelo GESIS sob registo
+# e NAO podem ser redistribuidos. Obter ZA8841 em search.gesis.org.
+data/*
+!data/README.md
+*.sav
+*.por
+
+# artefactos
+*.pkl
+.ipynb_checkpoints/
+__pycache__/
+.DS_Store
+.venv/
