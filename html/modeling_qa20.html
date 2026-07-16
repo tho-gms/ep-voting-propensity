@@ -7505,8 +7505,8 @@ declared as native LightGBM categoricals, which lets the algorithm split on subs
 levels instead of thresholds. Ordinal features keep their integer codes, because there the
 ordering is real and carries information.</p>
 <p>Both choices are validated below rather than asserted: Section 4 compares three encoding
-schemes on cross-validation, and Section 12 shows what the SMOTE variant did to the
-gender attribution.</p>
+schemes on cross-validation, and Section 12 reverts both choices to show what they did
+to the gender attribution.</p>
 </div>
 </div>
 </div>
@@ -8966,11 +8966,18 @@ Reproduces <strong>Table 4.5</strong> and <strong>Figure 4.4</strong>.</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="12.-What-SMOTE-did-to-the-gender-attribution">12. What SMOTE did to the gender attribution<a class="anchor-link" href="#12.-What-SMOTE-did-to-the-gender-attribution">¶</a></h2><p>The earlier version of this pipeline ranked gender (<code>d10</code>) fourth by mean |SHAP|. Under the
-corrected pipeline it falls to eleventh. This cell isolates the cause by refitting the same
-tuned model on SMOTE-resampled data and re-reading the attribution, holding everything else
-fixed. It is the empirical basis for the claim in Section 4.3.3 that the gender result was
-an artefact of synthetic oversampling rather than a finding about voters.</p>
+<h2 id="12.-What-the-earlier-pipeline-did-to-the-gender-attribution">12. What the earlier pipeline did to the gender attribution<a class="anchor-link" href="#12.-What-the-earlier-pipeline-did-to-the-gender-attribution">¶</a></h2><p>The version of this work that preceded the reviewer's corrections ranked gender (<code>d10</code>) fourth
+by mean |SHAP|. Under the corrected pipeline it sits eleventh, below age.</p>
+<p>This cell reverts both corrected choices at once — integer codes instead of native categoricals,
+SMOTE instead of class weights — while holding the tuned hyperparameters fixed, and re-reads the
+attribution. Gender climbs back to fifth. It does not reach fourth because the earlier pipeline
+also tuned under its own settings, which are not reproduced here; what the cell shows is that
+the encoding and resampling choices, on their own, account for most of the movement.</p>
+<p>The mechanism is visible in the data. SMOTE interpolates between neighbouring respondents and
+produces fractional gender codes: values lying between the categories of an unordered variable,
+corresponding to no possible respondent. The actual difference in raw response rates is 1.3
+percentage points. This is the empirical basis for the claim in Section 4.3.3 of the thesis that
+the gender result was an artefact of the pipeline rather than a finding about voters.</p>
 </div>
 </div>
 </div>
