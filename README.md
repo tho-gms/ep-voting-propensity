@@ -29,13 +29,15 @@ jupyter lab notebooks/
 
 Run `eda_qa20.ipynb` first, then `modeling_qa20.ipynb`. Figures are written to `figures/`.
 
+Both notebooks are committed with their outputs, so every table and figure can be read without running anything. `html/` holds rendered copies of the same thing.
+
 A global seed of 42 is set across data partitioning, model estimation and the Optuna sampler. The tuning cell (100 trials × 10 folds, with early stopping) is the slow one and dominates the runtime.
 
 ## Notebooks
 
 **`eda_qa20.ipynb`** — missingness, the QA20 distribution, class balance, cross-country variation, correlation structure.
 
-**`modeling_qa20.ipynb`** — the full pipeline, reproducing every table and figure reported in Chapter 4 and Appendix A of the thesis:
+**`modeling_qa20.ipynb`** — the full pipeline. Every number below was reproduced exactly by a clean run of this notebook, including the Optuna search, which recovered the same hyperparameters:
 
 | Section | Reproduces |
 |---|---|
