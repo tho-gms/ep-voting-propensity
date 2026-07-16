@@ -29,7 +29,14 @@ jupyter lab notebooks/
 
 Run `eda_qa20.ipynb` first, then `modeling_qa20.ipynb`. Figures are written to `figures/`.
 
-Both notebooks are committed with their outputs, so every table and figure can be read without running anything. `html/` holds rendered copies of the same thing.
+Both notebooks are committed with their outputs, so every table and figure can be read without running anything.
+
+**To read them in a browser, without cloning:**
+
+- [Modelling pipeline](https://tho-gms.github.io/ep-voting-propensity/html/modeling_qa20.html) — the tables and figures of Chapter 4 and Appendix A, next to the code
+- [Exploratory analysis](https://tho-gms.github.io/ep-voting-propensity/html/eda_qa20.html)
+
+GitHub renders `notebooks/modeling_qa20.ipynb` directly, but `eda_qa20.ipynb` is 2.7 MB and exceeds the size at which that rendering stops working, so the links above are the reliable way in.
 
 A global seed of 42 is set across data partitioning, model estimation and the Optuna sampler. The tuning cell (100 trials × 10 folds, with early stopping) is the slow one and dominates the runtime.
 
